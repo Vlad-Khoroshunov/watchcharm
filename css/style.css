@@ -30,10 +30,6 @@
     --font-family: "Gilroy", sans-serif;
 }
 
-html {
-    scroll-behavior: smooth;
-}
-
 @media screen and (min-width:1280px) {
     /* keep section titles clear of the fixed header */
     html {
@@ -431,7 +427,7 @@ button {
     width: 100%;
     height: 366px;
     border-radius: 30px;
-    background-image: url("../images/welcome/welcome@2x.webp");
+    background-image: url("../images/welcome/welcome@2x.webp?v=3");
     background-size: cover;
     background-position: center;
 }
@@ -553,6 +549,7 @@ button {
 }
 
 .about-img {
+    background-image: url("../images/about-us/about-us@2x.webp");
     background-image: image-set(url("../images/about-us/about-us.webp") 1x,
             url("../images/about-us/about-us@2x.webp") 2x);
     background-size: cover;
@@ -810,6 +807,7 @@ button {
     border-radius: 30px;
     width: min(100%, 335px);
     height: 363px;
+    background-image: linear-gradient(180deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.95) 100%), url("../images/promo/promo@2x.webp");
     background-image: 
     linear-gradient(180deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.95) 100%),
     image-set(
@@ -856,6 +854,7 @@ button {
     }
 
     .promo-container {
+        background-image: linear-gradient(180deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.95) 100%), url("../images/promo/promo-tab@2x.webp");
         background-image:
         linear-gradient(180deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.95) 100%),
         image-set(url("../images/promo/promo-tab.jpg") 1x,
@@ -886,6 +885,7 @@ button {
         flex-direction: row;
         align-items: flex-start;
         justify-content: space-between;
+        background-image: linear-gradient(180deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.95) 100%), url("../images/promo/promo-desc@2x.webp");
         background-image:
         linear-gradient(180deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.95) 100%),
         image-set(url("../images/promo/promo-desc.jpg") 1x,
@@ -1396,6 +1396,7 @@ button {
 }
 
 .contact-img {
+    background-image: url("../images/contacts/contact@2x.webp");
     background-image: image-set(url("../images/contacts/contact.webp") 1x,
     url("../images/contacts/contact@2x.webp") 2x);
     background-size: cover;
@@ -1431,6 +1432,7 @@ button {
     }
 
     .contact-img {
+        background-image: url("../images/contacts/contact-tab@2x.webp");
         background-image: image-set(url("../images/contacts/contact-tab.webp") 1x,
         url("../images/contacts/contact-tab@2x.webp") 2x);
         height: 556px;
@@ -1451,6 +1453,7 @@ button {
     }
 
     .contact-img {
+        background-image: url("../images/contacts/contact-pc@2x.webp");
         background-image: image-set(url("../images/contacts/contact-pc.webp") 1x,
         url("../images/contacts/contact-pc@2x.webp") 2x);
         height: 556px;
@@ -1489,6 +1492,7 @@ button {
 }
 
 .footer-container {
+    position: relative;
     display: flex;
     flex-direction: column;
     border-radius: 30px;
@@ -1596,25 +1600,40 @@ button {
     color: var(--background);
 }
 
+/* phone and desktop: to the side, right above the footer */
 .scroll-up {
     position: absolute;
-    right: 0;
-    bottom: 0;
-    color: var(--background);
+    top: -66px;
+    right: 20px;
+    color: var(--main);
 }
 
-@media screen and (min-width:768px) {
+@media screen and (max-width:767.98px) {
+    .contact {
+        margin-bottom: 88px;
+    }
+}
+
+/* tablet: inside the dark footer */
+@media screen and (min-width:768px) and (max-width:1279.98px) {
     .footer-copy {
         align-items: center;
     }
 
     .scroll-up {
         position: static;
+        color: var(--background);
+    }
+}
+
+@media screen and (min-width:1280px) {
+    .scroll-up {
+        top: -72px;
+        right: 64px;
     }
 }
 
 .footer-copy {
-    position: relative;
     padding-top: 24px;
     border-top: 1px solid rgba(251, 251, 251, 0.1);
     display: flex;
@@ -1785,10 +1804,6 @@ button {
 }
 
 @media (prefers-reduced-motion: reduce) {
-    html {
-        scroll-behavior: auto;
-    }
-
     .scroll-down svg {
         animation: none;
     }
