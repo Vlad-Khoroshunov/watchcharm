@@ -4,13 +4,18 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>watchcharm</title>
-    <link rel="icon" type="image/png" href="./images/icons/icon.svg">
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/modern-normalize/3.0.1/modern-normalize.min.css"
-        integrity="sha512-q6WgHqiHlKyOqslT/lgBgodhd03Wp4BEqKeW6nNtlOY4quzyG3VoQKFrieaCeSnuVseNKRGpGeDU3qPmabCANg=="
-        crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <meta name="description" content="Watchcharm is a collection of premium watches: from classic designs to modern smartwatches for every taste and occasion.">
+    <meta property="og:type" content="website">
+    <meta property="og:site_name" content="watchcharm">
+    <meta property="og:title" content="watchcharm: premium watches">
+    <meta property="og:description" content="A collection of premium watches: from classic designs to modern smartwatches for every taste and occasion.">
+    <meta property="og:url" content="https://vlad-khoroshunov.github.io/watchcharm/">
+    <meta property="og:image" content="https://vlad-khoroshunov.github.io/watchcharm/images/og-image.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="icon" type="image/svg+xml" href="./images/icons/icon.svg">
+    <link rel="preload" href="./fonts/poppins-500.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="./fonts/poppins-600.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="./css/modern-normalize.css">
     <link rel="stylesheet" href="./css/style.css">
 </head>
 <body>
@@ -27,7 +32,7 @@
             </ul>
             <ul class="social-list">
                 <li class="social-item">
-                    <a href="https://www.facebook.com" target="_blank" aria-label="twitter-link">
+                    <a href="https://www.facebook.com" target="_blank" aria-label="Facebook">
                         <div class="social-box">
                             <svg class="social-icons" width="20" height="20">
                                 <use href="./images/icons/socials.svg#facebook"></use>
@@ -36,7 +41,7 @@
                     </a>
                 </li>
                 <li class="social-item">
-                    <a href="https://www.instagram.com" target="_blank" aria-label="twitter-link">
+                    <a href="https://www.instagram.com" target="_blank" aria-label="Instagram">
                         <div class="social-box">
                             <svg class="social-icons" width="20" height="20">
                                 <use href="./images/icons/socials.svg#instagram"></use>
@@ -45,7 +50,7 @@
                     </a>
                 </li>
                 <li class="social-item">
-                    <a href="https://www.youtube.com" target="_blank" aria-label="twitter-link">
+                    <a href="https://www.youtube.com" target="_blank" aria-label="YouTube">
                         <div class="social-box">
                             <svg class="social-icons" width="20" height="20">
                                 <use href="./images/icons/socials.svg#youtube"></use>
@@ -54,23 +59,23 @@
                     </a>
                 </li>
             </ul>
-            <button class="burger-btn button" type="button">
+            <button class="burger-btn button" type="button" aria-label="Open menu">
                 <span></span><span></span>
             </button>
             <nav class="mobile-menu">
-                <button class="close-btn" type="button">x</button>
+                <button class="close-btn" type="button" aria-label="Close menu">x</button>
                 <div class="mm-container">
                     <ul class="mobile-nav-list">
                         <li class="mobile-nav-item"><a class="mobile-nav-link  current" href="#welcome">Home</a></li>
                         <li class="mobile-nav-item"><a class="mobile-nav-link" href="#about">About Us</a></li>
                         <li class="mobile-nav-item"><a class="mobile-nav-link" href="#catalog">Catalog</a></li>
                         <li class="mobile-nav-item"><a class="mobile-nav-link" href="#sale">Sale</a></li>
-                        <li class="mobile-nav-item"><a class="mobile-nav-link" href="#reviews">Reviews</a></li>
+                        <li class="mobile-nav-item"><a class="mobile-nav-link" href="#review">Reviews</a></li>
                         <li class="mobile-nav-item"><a class="mobile-nav-link" href="#contact">Contact Us</a></li>
                     </ul>
                     <ul class="mobile-social-list">
                         <li class="mobile-social-item">
-                            <a href="https://www.facebook.com" target="_blank" aria-label="twitter-link">
+                            <a href="https://www.facebook.com" target="_blank" aria-label="Facebook">
                                 <div class="social-box">
                                     <svg class="mobile-social-icons" width="20" height="20">
                                         <use href="./images/icons/socials.svg#facebook"></use>
@@ -79,7 +84,7 @@
                             </a>
                         </li>
                         <li class="mobile-social-item">
-                            <a href="https://www.instagram.com" target="_blank" aria-label="twitter-link">
+                            <a href="https://www.instagram.com" target="_blank" aria-label="Instagram">
                                 <div class="social-box">
                                     <svg class="mobile-social-icons" width="20" height="20">
                                         <use href="./images/icons/socials.svg#instagram"></use>
@@ -88,7 +93,7 @@
                             </a>
                         </li>
                         <li class="mobile-social-item">
-                            <a href="https://www.youtube.com" target="_blank" aria-label="twitter-link">
+                            <a href="https://www.youtube.com" target="_blank" aria-label="YouTube">
                                 <div class="social-box">
                                     <svg class="mobile-social-icons" width="20" height="20">
                                         <use href="./images/icons/socials.svg#youtube"></use>
@@ -114,9 +119,9 @@
                     <div class="welcome-icons">
                         <img 
                             srcset="
-                            ./images/welcome/workers.png 1x,
-                            ./images/welcome/workers@2x.png 2x" 
-                            src="./images/welcome/workers.png" 
+                            ./images/welcome/workers.webp 1x,
+                            ./images/welcome/workers@2x.webp 2x" 
+                            src="./images/welcome/workers.webp" 
                             alt="" class="welcome-workers" 
                             width="146" height="60"
                         >
@@ -149,9 +154,9 @@
                         <div class="catalog-item-box">
                             <img   
                                 class="catalog-img"
-                                srcset="    ./images/catalog/7-pro.png 1x,
-                                            ./images/catalog/7-pro@2x.png 2x" 
-                                src="./images/catalog/7-pro.png" alt="">
+                                srcset="    ./images/catalog/7-pro.webp 1x,
+                                            ./images/catalog/7-pro@2x.webp 2x" 
+                                src="./images/catalog/7-pro.webp" alt="Garmin Fenix 7X Pro Sapphire Solar" loading="lazy" width="292" height="292">
                             <h3 class="catalog-item-title">Garmin Fenix 7X Pro Sapphire Solar</h3>
                             <p class="catalog-item-price">€500</p>
                         </div>
@@ -160,9 +165,9 @@
                         <div class="catalog-item-box">
                             <img   
                                 class="catalog-img" 
-                                srcset="    ./images/catalog/athlete.png 1x,
-                                            ./images/catalog/athlete@2x.png 2x "
-                                src="./images/catalog/athlete.png" alt="">
+                                srcset="    ./images/catalog/athlete.webp 1x,
+                                            ./images/catalog/athlete@2x.webp 2x "
+                                src="./images/catalog/athlete.webp" alt="Garmin Marq Athlete" loading="lazy" width="292" height="292">
                             <h3 class="catalog-item-title">Garmin Marq Athlete</h3>
                             <p class="catalog-item-price">€450</p>
                         </div>
@@ -171,9 +176,9 @@
                         <div class="catalog-item-box">
                             <img   
                                 class="catalog-img"
-                                srcset="    ./images/catalog/mk1.png 1x,
-                                            ./images/catalog/mk1@2x.png 2x" 
-                                src="./images/catalog/mk1.png" alt="">
+                                srcset="    ./images/catalog/mk1.webp 1x,
+                                            ./images/catalog/mk1@2x.webp 2x" 
+                                src="./images/catalog/mk1.webp" alt="Garmin Descent MK1" loading="lazy" width="292" height="292">
                             <h3 class="catalog-item-title">Garmin Descent MK1</h3>
                             <p class="catalog-item-price">€680</p>
                         </div>
@@ -182,9 +187,9 @@
                         <div class="catalog-item-box">
                             <img   
                                 class="catalog-img"
-                                srcset="    ./images/catalog/d2.png 1x,
-                                            ./images/catalog/d2@2x.png 2x "
-                                src="./images/catalog/d2.png" alt="">
+                                srcset="    ./images/catalog/d2.webp 1x,
+                                            ./images/catalog/d2@2x.webp 2x "
+                                src="./images/catalog/d2.webp" alt="Garmin D2 Delta PX" loading="lazy" width="292" height="292">
                             <h3 class="catalog-item-title">Garmin D2 Delta PX</h3>
                             <p class="catalog-item-price">€380</p>
                         </div>
@@ -193,9 +198,9 @@
                         <div class="catalog-item-box">
                             <img   
                                 class="catalog-img"
-                                srcset="    ./images/catalog/6-pro.png 1x,
-                                            ./images/catalog/6-pro@2x.png 2x" 
-                                src="./images/catalog/6-pro.png" alt="">
+                                srcset="    ./images/catalog/6-pro.webp 1x,
+                                            ./images/catalog/6-pro@2x.webp 2x" 
+                                src="./images/catalog/6-pro.webp" alt="Garmin Fenix 6 Pro Solar" loading="lazy" width="292" height="292">
                             <h3 class="catalog-item-title">Garmin Fenix 6 Pro Solar</h3>
                             <p class="catalog-item-price">€400</p>
                         </div>
@@ -204,9 +209,9 @@
                         <div class="catalog-item-box">
                             <img   
                                 class="catalog-img"
-                                srcset="    ./images/catalog/s42.png 1x,
-                                            ./images/catalog/s42@2x.png 2x" 
-                                src="./images/catalog/s42.png" alt="">
+                                srcset="    ./images/catalog/s42.webp 1x,
+                                            ./images/catalog/s42@2x.webp 2x" 
+                                src="./images/catalog/s42.webp" alt="Tube Watch S42 Date Steel With Black Case" loading="lazy" width="292" height="292">
                             <h3 class="catalog-item-title">Tube Watch S42 Date Steel With Black Case</h3>
                             <p class="catalog-item-price">€395</p>
                         </div>
@@ -229,49 +234,49 @@
                         <ul class="sale-list">
                             <li class="sale-item">
                                 <img 
-                                    src="./images/sale/watch2.png" 
-                                    alt="" 
+                                    src="./images/sale/watch2.webp" 
+                                    alt="MARQ Commander, photo 1" 
                                     srcset="
-                                        ./images/sale/watch2.png 1x,
-                                        ./images/sale/watch2@2x.png 2x
-                                    ">
+                                        ./images/sale/watch2.webp 1x,
+                                        ./images/sale/watch2@2x.webp 2x
+                                    " loading="lazy" width="96" height="100">
                             </li>
                             <li class="sale-item">
                                 <img 
-                                src="./images/sale/watch3.png" 
-                                alt="" 
+                                src="./images/sale/watch3.webp" 
+                                alt="MARQ Commander, photo 2" 
                                 srcset="
-                                    ./images/sale/watch3.png 1x,
-                                    ./images/sale/watch3@2x.png 2x
-                                ">
+                                    ./images/sale/watch3.webp 1x,
+                                    ./images/sale/watch3@2x.webp 2x
+                                " loading="lazy" width="96" height="100">
                             </li>
                             <li class="sale-item">
                                 <img 
-                                    src="./images/sale/watch4.png" 
-                                    alt="" 
+                                    src="./images/sale/watch4.webp" 
+                                    alt="MARQ Commander, photo 3" 
                                     srcset="
-                                    ./images/sale/watch4.png 1x,
-                                    ./images/sale/watch4@2x.png 2x
-                                ">
+                                    ./images/sale/watch4.webp 1x,
+                                    ./images/sale/watch4@2x.webp 2x
+                                " loading="lazy" width="96" height="100">
                             </li>
                             <li class="sale-item">
                                 <img   
-                                    src="./images/sale/watch5.png" 
-                                    alt="" 
+                                    src="./images/sale/watch5.webp" 
+                                    alt="MARQ Commander, photo 4" 
                                     srcset="
-                                    ./images/sale/watch5.png 1x,
-                                    ./images/sale/watch5@2x.png 2x
-                                ">
+                                    ./images/sale/watch5.webp 1x,
+                                    ./images/sale/watch5@2x.webp 2x
+                                " loading="lazy" width="96" height="100">
                             </li>
                         </ul>
                         <div class="sale-preview">
                             <img class="sale-preview-img" 
                             srcset="
-                            ./images/sale/watch1.png 1x,
-                            ./images/sale/watch1@2x.png 2x
+                            ./images/sale/watch1.webp 1x,
+                            ./images/sale/watch1@2x.webp 2x
                             " 
-                            src="./images/sale/watch1.png" 
-                            alt="">
+                            src="./images/sale/watch1.webp" 
+                            alt="MARQ Commander (Gen 2) Carbon Edition" loading="lazy" width="328" height="398">
                         </div>
                     </div>
                         <div class="sale-info">
@@ -304,12 +309,12 @@
                     <li class="review-item  review-1">
                         <img 
                             srcset="
-                            ./images/review/john.png 1x,
-                            ./images/review/john@2x.png 2x"
-                            src="./images/review/john.png" 
+                            ./images/review/john.webp 1x,
+                            ./images/review/john@2x.webp 2x"
+                            src="./images/review/john.webp" 
                             alt=""
                             class="reviews-img"
-                            width="56" height="56">
+                            width="56" height="56" loading="lazy">
                         <h3 class="review-name">John Wax</h3>
                         <p class="review-discription">Buying a watch from was the best choice for me. The design is perfectly combined with high quality materials. The strap
                             fits nicely on the hand, and the mechanism works flawlessly.
@@ -318,12 +323,12 @@
                     <li class="review-item  review-2">
                         <img 
                             srcset="
-                            ./images/review/victoria.png 1x,
-                            ./images/review/victoria@2x.png 2x"
-                            src="./images/review/victoria.png" 
+                            ./images/review/victoria.webp 1x,
+                            ./images/review/victoria@2x.webp 2x"
+                            src="./images/review/victoria.webp" 
                             alt="" 
                             class="reviews-img"
-                            width="56" height="56">
+                            width="56" height="56" loading="lazy">
                         <h3 class="review-name">Victoria Romashenko</h3>
                         <p class="review-discription">Can't take my eyes off my watch from. Every time I put it on, it is admired by those around me. The build quality and
                             attention to detail make it a real gem among my accessories.
@@ -332,12 +337,12 @@
                     <li class="review-item  review-3">
                         <img 
                             srcset="
-                            ./images/review/anastasia.png 1x,
-                            ./images/review/anastasia@2x.png 2x"
-                            src="./images/review/anastasia.png" 
+                            ./images/review/anastasia.webp 1x,
+                            ./images/review/anastasia@2x.webp 2x"
+                            src="./images/review/anastasia.webp" 
                             alt=""
                             class="reviews-img"
-                            width="56" height="56">
+                            width="56" height="56" loading="lazy">
                         <h3 class="review-name">Anastasia Trachuk</h3>
                         <p class="review-discription">My watch from is a real masterpiece. Every detail impresses with the high quality of execution. Special features like
                             [specify features] make it an indispensable companion in my daily life.
@@ -355,10 +360,10 @@
                             Please use the form below to contact us. Enter your name, email, phone, and message and we'll get back to you shortly.
                         </p>
                         <ul class="contact-list">
-                            <li class="contact-item"><input class="contact-input" type="text" placeholder="Name"></li>
-                            <li class="contact-item"><input class="contact-input" type="email" placeholder="Email"></li>
-                            <li class="contact-item"><input class="contact-input" type="tel" placeholder="+380"></li>
-                            <li class="contact-item"><textarea class="contact-textarea"  placeholder="Comment"></textarea></li>
+                            <li class="contact-item"><input class="contact-input" type="text" placeholder="Name" aria-label="Name" name="name" autocomplete="name"></li>
+                            <li class="contact-item"><input class="contact-input" type="email" placeholder="Email" aria-label="Email" name="email" autocomplete="email"></li>
+                            <li class="contact-item"><input class="contact-input" type="tel" placeholder="+380" aria-label="Phone" name="phone" autocomplete="tel"></li>
+                            <li class="contact-item"><textarea class="contact-textarea"  placeholder="Comment" aria-label="Comment" name="comment"></textarea></li>
                         </ul>
                         <button class="contact-btn button"  type="button">Send</button>
                     </div>
@@ -375,7 +380,7 @@
                         <a href="./index.html" class="footer-logo">watchcharm</a>
                         <ul class="footer-social-list">
                             <li class="footer-social-item">
-                                <a href="https://www.facebook.com" target="_blank" aria-label="twitter-link">
+                                <a href="https://www.facebook.com" target="_blank" aria-label="Facebook">
                                     <div class="footer-social-box">
                                         <svg class="footer-social-icons" width="20" height="20">
                                             <use href="./images/icons/socials.svg#facebook"></use>
@@ -384,7 +389,7 @@
                                 </a>
                             </li>
                             <li class="footer-social-item">
-                                <a href="https://www.instagram.com" target="_blank" aria-label="twitter-link">
+                                <a href="https://www.instagram.com" target="_blank" aria-label="Instagram">
                                     <div class="footer-social-box">
                                         <svg class="footer-social-icons" width="20" height="20">
                                             <use href="./images/icons/socials.svg#instagram"></use>
@@ -393,7 +398,7 @@
                                 </a>
                             </li>
                             <li class="footer-social-item">
-                                <a href="https://www.youtube.com" target="_blank" aria-label="twitter-link">
+                                <a href="https://www.youtube.com" target="_blank" aria-label="YouTube">
                                     <div class="footer-social-box">
                                         <svg class="footer-social-icons" width="20" height="20">
                                             <use href="./images/icons/socials.svg#youtube"></use>
@@ -414,7 +419,7 @@
                         <li class="footer-nav-item"><a class="footer-nav-link" href="#about">About Us</a></li>
                         <li class="footer-nav-item"><a class="footer-nav-link" href="#catalog">Catalog</a></li>
                         <li class="footer-nav-item"><a class="footer-nav-link" href="#sale">Sale</a></li>
-                        <li class="footer-nav-item"><a class="footer-nav-link" href="#reviews">Reviews</a></li>
+                        <li class="footer-nav-item"><a class="footer-nav-link" href="#review">Reviews</a></li>
                         <li class="footer-nav-item"><a class="footer-nav-link" href="#contact">Contact Us</a></li>
                     </ul>
                     <address class="footer-address">1678 S. Pioneer Road Salt Lake City UT 84104</address>
@@ -429,8 +434,8 @@
             </div>
         </section>
     </footer>
-    <script src="./js/show-more-btn.js"></script>
-    <script src="./js/sale.js"></script>
-    <script src="./js/menu.js"></script>
+    <script defer src="./js/show-more-btn.js"></script>
+    <script defer src="./js/sale.js"></script>
+    <script defer src="./js/menu.js"></script>
 </body>
 </html>
