@@ -10,18 +10,9 @@ document.addEventListener('DOMContentLoaded', () => {
       const thumb = item.querySelector('img');
       if (!thumb) return;
 
-      // если нужен 1x src
-      const src = thumb.getAttribute('src');
-
-      // если хочешь поддержать srcset (2x), берём srcset и ставим его в preview
-      const srcset = thumb.getAttribute('srcset') || '';
-      if (srcset) {
-        salePreviewImg.setAttribute('srcset', srcset);
-      } else {
-        salePreviewImg.removeAttribute('srcset');
-      }
-
-      salePreviewImg.setAttribute('src', src);
+      // в большое окно ставим крупную версию, а не растянутую миниатюру
+      salePreviewImg.src = thumb.dataset.full;
+      salePreviewImg.alt = thumb.alt;
     });
   });
 });

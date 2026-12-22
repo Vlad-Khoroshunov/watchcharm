@@ -30,6 +30,17 @@
     --font-family: "Gilroy", sans-serif;
 }
 
+html {
+    scroll-behavior: smooth;
+}
+
+@media screen and (min-width:1280px) {
+    /* keep section titles clear of the fixed header */
+    html {
+        scroll-padding-top: 100px;
+    }
+}
+
 body {
     font-family: Poppins, sans-serif;
     color: var(--main);
@@ -382,30 +393,45 @@ button {
     height: 44px;
 }
 
-.scroll-down {
+.scroll-arrow {
+    flex-shrink: 0;
     display: flex;
     justify-content: center;
-    align-items: flex-end;
-    font-weight: 500;
-    font-size: 14px;
-    line-height: 129%;
-    letter-spacing: -0.02em;
-    text-decoration: underline;
-    text-decoration-skip-ink: none;
+    align-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    transition: color 0.2s, background-color 0.2s, border-color 0.2s;
+}
+
+.scroll-arrow:hover,
+.scroll-arrow:focus-visible {
+    color: var(--background);
+    background-color: var(--accent);
+    border-color: var(--accent);
+}
+
+.scroll-down {
+    align-self: flex-end;
     color: var(--main);
 }
 
-.scroll-down:hover,
-.scroll-down:focus {
-    color: var(--accent);
+.scroll-down svg {
+    animation: arrow-down 1.6s ease-in-out infinite;
+}
+
+@keyframes arrow-down {
+    50% {
+        transform: translateY(4px);
+    }
 }
 
 .welcome-img-container {
     width: 100%;
     height: 366px;
     border-radius: 30px;
-    background-image: image-set(url("../images/welcome/welcome.webp") 1x,
-            url("../images/welcome/welcome@2x.webp") 2x);
+    background-image: url("../images/welcome/welcome@2x.webp");
     background-size: cover;
     background-position: center;
 }
@@ -453,11 +479,6 @@ button {
         width: 100%;
         height: 500px;
         border-radius: 50px;
-    }
-
-    .scroll-down {
-        font-size: 19px;
-        line-height: 100%;
     }
 
     .welcome-top {
@@ -957,6 +978,7 @@ button {
 .sale-preview-img {
     width: 235px;
     height: 285px;
+    object-fit: contain;
 }
 
 .sale-info {
@@ -1574,7 +1596,25 @@ button {
     color: var(--background);
 }
 
+.scroll-up {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    color: var(--background);
+}
+
+@media screen and (min-width:768px) {
+    .footer-copy {
+        align-items: center;
+    }
+
+    .scroll-up {
+        position: static;
+    }
+}
+
 .footer-copy {
+    position: relative;
     padding-top: 24px;
     border-top: 1px solid rgba(251, 251, 251, 0.1);
     display: flex;
@@ -1741,5 +1781,15 @@ button {
         font-size: 14px;
         line-height: 129%;
         letter-spacing: -0.02em;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .scroll-down svg {
+        animation: none;
     }
 }
