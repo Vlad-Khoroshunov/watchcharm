@@ -1,9 +1,44 @@
+@font-face {
+    font-family: Poppins;
+    font-style: normal;
+    font-weight: 400;
+    font-display: swap;
+    src: url("../fonts/poppins-400.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: Poppins;
+    font-style: normal;
+    font-weight: 500;
+    font-display: swap;
+    src: url("../fonts/poppins-500.woff2") format("woff2");
+}
+
+@font-face {
+    font-family: Poppins;
+    font-style: normal;
+    font-weight: 600;
+    font-display: swap;
+    src: url("../fonts/poppins-600.woff2") format("woff2");
+}
+
 :root {
     --main: #0c0c0c;
     --accent: #3350e9;
     --background: #fbfbfb;
     --cards: #f3f3f3;
     --font-family: "Gilroy", sans-serif;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+@media screen and (min-width:1280px) {
+    /* keep section titles clear of the fixed header */
+    html {
+        scroll-padding-top: 100px;
+    }
 }
 
 body {
@@ -66,7 +101,7 @@ button {
     max-width: 375px;
 }
 
-@media screen and (min-width:768px) and (max-width:1280px) {
+@media screen and (min-width:768px) and (max-width:1279.98px) {
 
     .container {
         max-width: 768px;
@@ -214,7 +249,7 @@ button {
     gap: 80px;
     background:
         linear-gradient(180deg, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.2)),
-        url("../images/menu/menu@2x");
+        url("../images/menu/menu@2x.webp");
     background-size: cover;
     background-position: center;
 }
@@ -358,35 +393,50 @@ button {
     height: 44px;
 }
 
-.scroll-down {
+.scroll-arrow {
+    flex-shrink: 0;
     display: flex;
     justify-content: center;
-    align-items: flex-end;
-    font-weight: 500;
-    font-size: 14px;
-    line-height: 129%;
-    letter-spacing: -0.02em;
-    text-decoration: underline;
-    text-decoration-skip-ink: none;
+    align-items: center;
+    width: 44px;
+    height: 44px;
+    border: 1px solid currentColor;
+    border-radius: 50%;
+    transition: color 0.2s, background-color 0.2s, border-color 0.2s;
+}
+
+.scroll-arrow:hover,
+.scroll-arrow:focus-visible {
+    color: var(--background);
+    background-color: var(--accent);
+    border-color: var(--accent);
+}
+
+.scroll-down {
+    align-self: flex-end;
     color: var(--main);
 }
 
-.scroll-down:hover,
-.scroll-down:focus {
-    color: var(--accent);
+.scroll-down svg {
+    animation: arrow-down 1.6s ease-in-out infinite;
+}
+
+@keyframes arrow-down {
+    50% {
+        transform: translateY(4px);
+    }
 }
 
 .welcome-img-container {
     width: 100%;
     height: 366px;
     border-radius: 30px;
-    background-image: image-set(url("../images/welcome/welcome.jpg") 1x,
-            url("../images/welcome/welcome@2x.jpg") 2x);
+    background-image: url("../images/welcome/welcome@2x.webp");
     background-size: cover;
     background-position: center;
 }
 
-@media screen and (min-width:768px) and (max-width:1280px) {
+@media screen and (min-width:768px) and (max-width:1279.98px) {
     .welcome {
         margin-top: 80px;
         margin-bottom: 80px;
@@ -429,11 +479,6 @@ button {
         width: 100%;
         height: 500px;
         border-radius: 50px;
-    }
-
-    .scroll-down {
-        font-size: 19px;
-        line-height: 100%;
     }
 
     .welcome-top {
@@ -508,8 +553,8 @@ button {
 }
 
 .about-img {
-    background-image: image-set(url("../images/about-us/about-us.jpg") 1x,
-            url("../images/about-us/about-us@2x.jpg") 2x);
+    background-image: image-set(url("../images/about-us/about-us.webp") 1x,
+            url("../images/about-us/about-us@2x.webp") 2x);
     background-size: cover;
     background-position: center;
     background-repeat: no-repeat;
@@ -518,7 +563,7 @@ button {
     height: 446px;
 }
 
-@media screen and (min-width:768px) and (max-width:1280px) {
+@media screen and (min-width:768px) and (max-width:1279.98px) {
     .about-info {
         padding: 80px 60px;
         width: 704px;
@@ -617,6 +662,7 @@ button {
 
 .catalog-list {
     display: flex;
+    max-width: 100%;
     justify-content: center;
     flex-wrap: wrap;
     column-gap: 32px;
@@ -626,7 +672,7 @@ button {
 .catalog-item {
     border: 1px solid rgba(12, 12, 12, 0.05);
     border-radius: 30px;
-    width: 335px;
+    width: min(100%, 335px);
     min-width: 0px;
     background: var(--cards);
     overflow: hidden;
@@ -681,9 +727,10 @@ button {
     align-self: center;
     width: 208px;
     height: 226px;
+    object-fit: contain;
 }
 
-@media screen and (min-width:768px) and (max-width:1280px) {
+@media screen and (min-width:768px) and (max-width:1279.98px) {
     .catalog-list {
         column-gap: 16px;
         row-gap: 32px;
@@ -761,13 +808,13 @@ button {
     padding-left: 28px;
     padding-right: 28px;
     border-radius: 30px;
-    width: 335px;
+    width: min(100%, 335px);
     height: 363px;
     background-image: 
     linear-gradient(180deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.95) 100%),
     image-set(
-    url("../images/promo/promo.jpg") 1x,
-    url("../images/promo/promo@2x.jpg") 2x
+    url("../images/promo/promo.webp") 1x,
+    url("../images/promo/promo@2x.webp") 2x
     );
     background-repeat: no-repeat;
     background-size: cover;
@@ -803,7 +850,7 @@ button {
     justify-content: center;
 }
 
-@media screen and (min-width:768px) and (max-width:1280px) {
+@media screen and (min-width:768px) and (max-width:1279.98px) {
     .promo-baner {
         margin-bottom: 80px;
     }
@@ -812,7 +859,7 @@ button {
         background-image:
         linear-gradient(180deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.95) 100%),
         image-set(url("../images/promo/promo-tab.jpg") 1x,
-        url("../images/promo/promo-tab@2x.jpg") 2x);
+        url("../images/promo/promo-tab@2x.webp") 2x);
         background-repeat: no-repeat;
         background-size: cover;
         background-position: center;
@@ -842,7 +889,7 @@ button {
         background-image:
         linear-gradient(180deg, rgba(0, 0, 0, 0.6) 0%, rgba(0, 0, 0, 0.95) 100%),
         image-set(url("../images/promo/promo-desc.jpg") 1x,
-        url("../images/promo/promo-desc@2x.jpg") 2x);
+        url("../images/promo/promo-desc@2x.webp") 2x);
         background-repeat: no-repeat;
         background-size: cover;
         background-position: center;
@@ -923,7 +970,7 @@ button {
     align-items: center;
     border: 1px solid rgba(12, 12, 12, 0.05);
     border-radius: 30px;
-    width: 335px;
+    width: min(100%, 335px);
     height: 385px;
     background: var(--cards);
 }
@@ -931,12 +978,13 @@ button {
 .sale-preview-img {
     width: 235px;
     height: 285px;
+    object-fit: contain;
 }
 
 .sale-info {
     padding: 28px 48px;
     border-radius: 30px;
-    width: 335px;
+    width: min(100%, 335px);
     background: var(--accent);
 }
 
@@ -1016,7 +1064,7 @@ button {
     height: 32px;
 }
 
-@media screen and (min-width:768px) and (max-width:1280px) {
+@media screen and (min-width:768px) and (max-width:1279.98px) {
     .sale {
         margin-bottom: 80px;
     }
@@ -1238,7 +1286,7 @@ button {
     display: none;
 }
 
-@media screen and (min-width:768px) and (max-width:1280px) {
+@media screen and (min-width:768px) and (max-width:1279.98px) {
     .review-2 {
        display: flex;
     }
@@ -1348,8 +1396,8 @@ button {
 }
 
 .contact-img {
-    background-image: image-set(url("../images/contacts/contact.jpg") 1x,
-    url("../images/contacts/contact@2x.jpg") 2x);
+    background-image: image-set(url("../images/contacts/contact.webp") 1x,
+    url("../images/contacts/contact@2x.webp") 2x);
     background-size: cover;
     background-position: center;
     border-radius: 30px;
@@ -1357,7 +1405,7 @@ button {
     height: 512px;
 }
 
-@media screen and (min-width:768px) and (max-width:1280px) {
+@media screen and (min-width:768px) and (max-width:1279.98px) {
     .contact {
         margin-bottom: 80px;
     }
@@ -1383,8 +1431,8 @@ button {
     }
 
     .contact-img {
-        background-image: image-set(url("../images/contacts/contact-tab.jpg") 1x,
-        url("../images/contacts/contact-tab@2x.jpg") 2x);
+        background-image: image-set(url("../images/contacts/contact-tab.webp") 1x,
+        url("../images/contacts/contact-tab@2x.webp") 2x);
         height: 556px;
     }
 }
@@ -1403,8 +1451,8 @@ button {
     }
 
     .contact-img {
-        background-image: image-set(url("../images/contacts/contact-pc.jpg") 1x,
-        url("../images/contacts/contact-pc@2x.jpg") 2x);
+        background-image: image-set(url("../images/contacts/contact-pc.webp") 1x,
+        url("../images/contacts/contact-pc@2x.webp") 2x);
         height: 556px;
     }
 
@@ -1548,7 +1596,25 @@ button {
     color: var(--background);
 }
 
+.scroll-up {
+    position: absolute;
+    right: 0;
+    bottom: 0;
+    color: var(--background);
+}
+
+@media screen and (min-width:768px) {
+    .footer-copy {
+        align-items: center;
+    }
+
+    .scroll-up {
+        position: static;
+    }
+}
+
 .footer-copy {
+    position: relative;
     padding-top: 24px;
     border-top: 1px solid rgba(251, 251, 251, 0.1);
     display: flex;
@@ -1581,7 +1647,7 @@ button {
     opacity: 0.9;
 }
 
-@media screen and (min-width:768px) and (max-width:1280px) {
+@media screen and (min-width:768px) and (max-width:1279.98px) {
     .footer {
         margin-bottom: 32px;
     }
@@ -1715,5 +1781,15 @@ button {
         font-size: 14px;
         line-height: 129%;
         letter-spacing: -0.02em;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .scroll-down svg {
+        animation: none;
     }
 }
