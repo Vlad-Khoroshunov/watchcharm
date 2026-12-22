@@ -243,11 +243,7 @@ button {
     display: flex;
     flex-direction: column;
     gap: 80px;
-    background:
-        linear-gradient(180deg, rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.2)),
-        url("../images/menu/menu@2x.webp");
-    background-size: cover;
-    background-position: center;
+    background: rgba(12, 12, 12, 0.95);
 }
 
 .mm-container {
@@ -294,13 +290,17 @@ button {
 
 .close-btn {
     color: var(--background);
-    width: 20px; 
-    height:20px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    width: 44px;
+    height: 44px;
     background: transparent;
     border: none;
     position: absolute;
-    top: 28px;
-    right: 28px;
+    top: 16px;
+    right: 16px;
 }
 
 .mobile-menu.open {
@@ -1396,9 +1396,7 @@ button {
 }
 
 .contact-img {
-    background-image: url("../images/contacts/contact@2x.webp");
-    background-image: image-set(url("../images/contacts/contact.webp") 1x,
-    url("../images/contacts/contact@2x.webp") 2x);
+    background-image: url("../images/contacts/contact@2x.webp?v=4");
     background-size: cover;
     background-position: center;
     border-radius: 30px;
@@ -1432,9 +1430,7 @@ button {
     }
 
     .contact-img {
-        background-image: url("../images/contacts/contact-tab@2x.webp");
-        background-image: image-set(url("../images/contacts/contact-tab.webp") 1x,
-        url("../images/contacts/contact-tab@2x.webp") 2x);
+        background-image: url("../images/contacts/contact-tab@2x.webp?v=4");
         height: 556px;
     }
 }
@@ -1453,9 +1449,7 @@ button {
     }
 
     .contact-img {
-        background-image: url("../images/contacts/contact-pc@2x.webp");
-        background-image: image-set(url("../images/contacts/contact-pc.webp") 1x,
-        url("../images/contacts/contact-pc@2x.webp") 2x);
+        background-image: url("../images/contacts/contact-pc@2x.webp?v=4");
         height: 556px;
     }
 
@@ -1600,21 +1594,14 @@ button {
     color: var(--background);
 }
 
-/* phone and desktop: to the side, right above the footer */
+/* phone and tablet: bottom right corner of .footer-copy */
 .scroll-up {
     position: absolute;
-    top: -66px;
-    right: 20px;
-    color: var(--main);
+    right: 0;
+    bottom: 0;
+    color: var(--background);
 }
 
-@media screen and (max-width:767.98px) {
-    .contact {
-        margin-bottom: 88px;
-    }
-}
-
-/* tablet: inside the dark footer */
 @media screen and (min-width:768px) and (max-width:1279.98px) {
     .footer-copy {
         align-items: center;
@@ -1622,18 +1609,26 @@ button {
 
     .scroll-up {
         position: static;
-        color: var(--background);
+        order: 1;
+    }
+
+    .footer-copy-list {
+        margin-left: auto;
+        margin-right: 24px;
     }
 }
 
+/* desktop: level with the phone number, to the right of it */
 @media screen and (min-width:1280px) {
     .scroll-up {
-        top: -72px;
-        right: 64px;
+        top: 40px;
+        right: 28px;
+        bottom: auto;
     }
 }
 
 .footer-copy {
+    position: relative;
     padding-top: 24px;
     border-top: 1px solid rgba(251, 251, 251, 0.1);
     display: flex;
@@ -1757,7 +1752,7 @@ button {
     }
     
     .footer-phone {
-        margin: 0;
+        margin: 0 60px 0 0;
         order: 3;
     }
 
@@ -1784,6 +1779,7 @@ button {
     }
 
     .footer-copy {
+        position: static;
         flex-direction: row;
         justify-content: space-between;
     }
